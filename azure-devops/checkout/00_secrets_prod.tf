@@ -17,9 +17,6 @@ module "secrets" {
     "azure-devops-github-USERNAME",
     "CHECKOUT-TEST-V1-SUBSCRIPTION-KEY",
     "CHECKOUT-TEST-V2-SUBSCRIPTION-KEY",
-    "DEV-CHECKOUT-CAPTCHA-ID",
-    "UAT-CHECKOUT-CAPTCHA-ID",
-    "PROD-CHECKOUT-CAPTCHA-ID",
     "checkout-test-npg-api-key"
   ]
 }
