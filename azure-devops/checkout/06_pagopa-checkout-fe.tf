@@ -34,19 +34,16 @@ locals {
   }
   # deploy vars
   pagopa-checkout-fe-variables_deploy = {
-    git_mail                 = module.secrets.values["azure-devops-github-EMAIL"].value
-    git_username             = module.secrets.values["azure-devops-github-USERNAME"].value
-    github_connection        = local.srv_endpoint_github_rw
-    dev_azure_subscription   = data.azuredevops_serviceendpoint_azurerm.dev.service_endpoint_name
-    uat_azure_subscription   = data.azuredevops_serviceendpoint_azurerm.uat.service_endpoint_name
-    prod_azure_subscription  = data.azuredevops_serviceendpoint_azurerm.prod.service_endpoint_name
-    cache_version_id         = "v1"
-    checkout_api_host_dev    = "https://api.dev.platform.pagopa.it"
-    checkout_api_host_uat    = "https://api.uat.platform.pagopa.it"
-    checkout_api_host_prod   = "https://api.platform.pagopa.it"
-    checkout_captcha_id_dev  = module.secrets.values["DEV-CHECKOUT-CAPTCHA-ID"].value
-    checkout_captcha_id_uat  = module.secrets.values["UAT-CHECKOUT-CAPTCHA-ID"].value
-    checkout_captcha_id_prod = module.secrets.values["PROD-CHECKOUT-CAPTCHA-ID"].value
+    git_mail                = module.secrets.values["azure-devops-github-EMAIL"].value
+    git_username            = module.secrets.values["azure-devops-github-USERNAME"].value
+    github_connection       = local.srv_endpoint_github_rw
+    dev_azure_subscription  = data.azuredevops_serviceendpoint_azurerm.dev.service_endpoint_name
+    uat_azure_subscription  = data.azuredevops_serviceendpoint_azurerm.uat.service_endpoint_name
+    prod_azure_subscription = data.azuredevops_serviceendpoint_azurerm.prod.service_endpoint_name
+    cache_version_id        = "v1"
+    checkout_api_host_dev   = "https://api.dev.platform.pagopa.it"
+    checkout_api_host_uat   = "https://api.uat.platform.pagopa.it"
+    checkout_api_host_prod  = "https://api.platform.pagopa.it"
   }
   # deploy secrets
   pagopa-checkout-fe-variables_secret_deploy = {
