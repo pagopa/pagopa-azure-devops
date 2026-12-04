@@ -26,7 +26,7 @@ locals {
   mock_iac_variables = {
     tf_dev_aks_apiserver_url         = module.mock_dev_secrets.values["pagopa-d-weu-dev-aks-apiserver-url"].value,
     tf_dev_aks_azure_devops_sa_cacrt = module.mock_dev_secrets.values["pagopa-d-weu-dev-aks-azure-devops-sa-cacrt"].value,
-    tf_dev_aks_azure_devops_sa_token = base64decode(module.mock_dev_secrets.values["pagopa-d-weu-dev-aks-azure-devops-sa-token"].value),
+    tf_dev_aks_azure_devops_sa_token = module.mock_dev_secrets.values["pagopa-d-weu-dev-aks-azure-devops-sa-token"].value,
     tf_aks_dev_name                  = var.aks_dev_platform_name
 
     # tf_uat_aks_apiserver_url         = module.mock_uat_secrets.values["pagopa-u-weu-uat-aks-apiserver-url"].value,
