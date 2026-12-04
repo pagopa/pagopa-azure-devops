@@ -41,6 +41,7 @@ locals {
   }
   # code_review secrets
   pagopa-posgw-ci-service-variables_secret_code_review = {
+    github_ro_token = module.posgw_prod_secrets.values["posgw-github-packages-read-bot-token"].value
   }
   # deploy vars
   pagopa-posgw-ci-service-variables_deploy = {
