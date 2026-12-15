@@ -21,6 +21,10 @@ variable "nodo_iac" {
         name                  = "nodo-db-migration-pipelines"
         pipeline_yml_filename = "nodo-db-migration-pipelines.yml"
       }
+      db_aux_schema = {
+        name                  = "nodo-aux-db-schema-pipelines"
+        pipeline_yml_filename = "nodo-aux-db-schema-pipelines.yml"
+      }
       db_schema = {
         name                  = "nodo-db-schema-pipelines"
         pipeline_yml_filename = "nodo-db-schema-pipelines.yml"
@@ -223,6 +227,33 @@ module "nodo_iac_db_schema" {
   path                         = var.nodo_iac.pipeline.path
   pipeline_name                = var.nodo_iac.pipeline.db_schema.name
   pipeline_yml_filename        = var.nodo_iac.pipeline.db_schema.pipeline_yml_filename
+
+  variables = merge(
+    local.nodo_iac_variables,
+    local.nodo_iac_variables_db_schema,
+  )
+
+  variables_secret = merge(
+    local.nodo_iac_variables_secret_db_schema,
+  )
+
+  service_connection_ids_authorization = [
+    azuredevops_serviceendpoint_github.azure-devops-github-ro.id,
+    module.DEV-AZURERM-IAC-PLAN-SERVICE-CONN.service_endpoint_id,
+    module.UAT-AZURERM-IAC-PLAN-SERVICE-CONN.service_endpoint_id,
+    module.PROD-AZURERM-IAC-PLAN-SERVICE-CONN.service_endpoint_id,
+  ]
+}
+
+module "nodo_aux_iac_db_schema" {
+  source = "git::https://github.com/pagopa/azuredevops-tf-modules.git//azuredevops_build_definition_generic?ref=v7.0.0"
+
+  project_id                   = azuredevops_project.project.id
+  repository                   = var.nodo_iac.repository
+  github_service_connection_id = azuredevops_serviceendpoint_github.azure-devops-github-pr.id
+  path                         = var.nodo_iac.pipeline.path
+  pipeline_name                = var.nodo_iac.pipeline.db_aux_schema.name
+  pipeline_yml_filename        = var.nodo_iac.pipeline.db_aux_schema.pipeline_yml_filename
 
   variables = merge(
     local.nodo_iac_variables,
