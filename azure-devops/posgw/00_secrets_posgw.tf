@@ -13,7 +13,8 @@ module "posgw_dev_secrets" {
     "pagopa-d-itn-dev-aks-azure-devops-sa-token",
     "pagopa-d-itn-dev-aks-azure-devops-sa-cacrt",
     "pagopa-d-itn-dev-aks-apiserver-url",
-    "debtposition-handler-apim-subscription-key"
+    "debtposition-handler-apim-subscription-key",
+    "transactions-handler-apim-subscription-key"
   ]
 }
 
